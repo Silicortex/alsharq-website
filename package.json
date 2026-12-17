@@ -1,0 +1,14 @@
+{
+  "name": "alsharq-damascus",
+  "version": "1.0.0",
+  "description": "Al Sharq Store - Damascus website with Vercel Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static HTML - no build step required'",
+    "lint": "echo 'No linting configured for static HTML'"
+  },
+  "devDependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
