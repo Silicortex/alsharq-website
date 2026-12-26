@@ -27,24 +27,37 @@
     const now = ((Math.round(p) % n) + n) % n;
     if (n > 12) bar.textContent = (now + 1) + ' / ' + n; else dots.forEach((e, i) => e.classList.toggle('on', i === now));
   };
-  const go = to => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const go = (to, slow) => {
     cancelAnimationFrame(raf);
-    const from = p, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 650;
-    const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); p = from + (to - from) * (1 - Math.pow(1 - k, 4)); draw(); if (k < 1) raf = requestAnimationFrame(step); };
+    const from = p, t0 = performance.now(), ms = calm.matches ? 1 : slow ? 1200 : 650;
+    const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); p = from + (to - from) * (slow ? k * k * (3 - 2 * k) : 1 - Math.pow(1 - k, 4)); draw(); if (k < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
   };
+
+  // moves by itself, one photo every 4 seconds; stops when the visitor swipes, taps or uses the arrows; choosing a group starts it again
+  const EVERY = 4000, saver = navigator.connection && navigator.connection.saveData, mouse = matchMedia('(hover: hover)');
+  let auto = !saver, seen = false, due = 0;
+  const rest = () => { due = performance.now() + EVERY; };
+  const run = on => { auto = on && !saver; bar.setAttribute('aria-live', auto ? 'off' : 'polite'); rest(); };
+  const ready = () => { const im = li[(((Math.round(p) + 1) % n) + n) % n].querySelector('img'); return !im.dataset.src && im.complete && im.naturalWidth; };   // on slow internet it waits for the photo
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; rest(); }, { threshold: .6 }).observe(ul);
+  setInterval(() => {
+    if (!auto || !seen || n < 2 || document.hidden || calm.matches || x0 !== null || (mouse.matches && ul.matches(':hover')) || box.querySelector(':focus-visible')) return rest();
+    if (performance.now() >= due && ready()) { go(Math.round(p) + 1, true); rest(); }
+  }, 250);
 
   let x0 = null, p0 = 0, moved = false;
   ul.addEventListener('pointerdown', e => { x0 = e.clientX; p0 = p; moved = false; cancelAnimationFrame(raf); });
   addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 6) moved = true; p = p0 + dx / (li[0].offsetWidth * .8); draw(); });
   const end = () => { if (x0 === null) return; const v = p - p0; x0 = null; go(Math.abs(v) > .12 ? Math.round(p0) + Math.sign(v) * Math.max(1, Math.round(Math.abs(v))) : Math.round(p0)); };
-  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  addEventListener('pointerup', () => { if (x0 !== null) run(false); end(); }); addEventListener('pointercancel', end);   // a finger that only scrolls the page does not stop it
   ul.addEventListener('dragstart', e => e.preventDefault());
   ul.addEventListener('click', e => {   // the middle photo opens WhatsApp; a photo at the side first comes to the middle
     const i = li.indexOf(e.target.closest('li')); if (i < 0) return;
     const d = Math.round(dist(i)); if (moved || d) e.preventDefault(); if (!moved && d) go(Math.round(p) + d);
   }, true);
-  next.onclick = () => go(Math.round(p) + 1); prev.onclick = () => go(Math.round(p) - 1);
+  next.onclick = () => { run(false); go(Math.round(p) + 1); }; prev.onclick = () => { run(false); go(Math.round(p) - 1); };
 
   // groups: every photo carries data-g; a group's button exists only while it has a photo
   const tabs = [...box.querySelectorAll('.groups button')];
@@ -54,8 +67,8 @@
   };
   tabs.forEach(b => {
     const g = b.dataset.g; if (g !== 'all' && !all.some(e => e.dataset.g === g)) b.hidden = true;
-    b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; tabs.forEach(o => o.setAttribute('aria-pressed', o === b)); cancelAnimationFrame(raf); ul.classList.add('swap'); setTimeout(() => { fill(g); ul.classList.remove('swap'); }, 220); };
+    b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; tabs.forEach(o => o.setAttribute('aria-pressed', o === b)); cancelAnimationFrame(raf); ul.classList.add('swap'); setTimeout(() => { fill(g); ul.classList.remove('swap'); run(true); }, 220); };
   });
-  addEventListener('resize', draw); fill('all');
+  addEventListener('resize', draw); fill('all'); run(true);
   new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { near = true; o.disconnect(); draw(); } }, { rootMargin: '400px' }).observe(ul);
 })();
