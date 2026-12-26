@@ -1,0 +1,45 @@
+/* QR page: on the screen a simple page, on paper one A4 sheet for the shop. */
+.qr-page { max-width: 760px; margin: 0 auto; padding: 18px 18px 26px; text-align: center; position: relative; overflow-x: clip; }
+.qr-page .hero { --logo-h: 190px; }
+.family { margin: 10px 0 0; font: 600 20px/1.4 "Readex Pro", sans-serif; }
+.qr-page .family + .tagline { margin-top: 8px; }
+.qr-page h1 { font: 600 28px/1.4 "Reem Kufi", "Readex Pro", sans-serif; margin: 20px 0 0; }
+.qr-page .sub { margin: 0 0 18px; font-size: 15px; }
+.codes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.code { position: relative; background: var(--stone); color: var(--basalt); border-radius: 10px; padding: 14px 14px 12px; text-decoration: none; box-shadow: 0 12px 26px -14px rgba(5, 22, 25, .9); display: flex; flex-direction: column; align-items: center; }
+.code img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; display: block; }
+.code .name { display: flex; align-items: center; gap: 9px; margin-top: 11px; font-weight: 600; font-size: 18px; line-height: 1.25; }
+.code .name .ico { width: 32px; height: 32px; flex: none; border-radius: 8px; display: grid; place-items: center; }
+.code .name .ico svg { width: 20px; height: 20px; }
+.code .addr { font-size: 12.5px; direction: ltr; margin-top: 4px; }
+.code .owner { font-size: 15px; font-weight: 500; margin-top: 5px; line-height: 1.3; }
+.code--main { grid-column: 1 / -1; justify-self: center; width: min(100%, 320px); outline: 2px solid var(--qamar); }
+.code--main .name { font-size: 22px; }
+.code--main .addr { font-size: 14px; }
+.maker { margin: 22px 0 0; font-size: 13px; } .maker a { color: inherit; text-underline-offset: 3px; }
+.print { margin: 22px auto 0; display: inline-block; border: 0; border-radius: 8px; padding: 12px 26px; background: var(--qamar); color: #1c1a18; font: 600 17px "Readex Pro", sans-serif; cursor: pointer; }
+@media (max-width: 620px) { .codes { grid-template-columns: 1fr 1fr; } .code .name { font-size: 16px; gap: 7px; } .code .addr { font-size: 11px; } .code--main .addr { font-size: 13px; } }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; }
+  html, body { width: 210mm; height: 297mm; min-height: 0; overflow: hidden; } body::after, .print { display: none; }
+  .logo { filter: none; }
+  .qr-page { max-width: none; width: 210mm; height: 297mm; padding: 9mm 11mm 0; }
+  .qr-page .hero { --logo-h: 39mm; padding-top: 0; } .family { font-size: 15pt; margin-top: 1.5mm; line-height: 1.3; } .qr-page .family + .tagline { font-size: 21pt; margin-top: 1.5mm; line-height: 1.35; } .qr-page .tagline-en { font-size: 11pt; }
+  .qr-page h1 { font-size: 25pt; margin-top: 4mm; } .qr-page .sub { font-size: 12.5pt; margin-bottom: 5mm; }
+  .codes { grid-template-columns: repeat(4, 1fr); gap: 6mm 4mm; } .code { box-shadow: none; border-radius: 3mm; padding: 3mm 3mm 3.5mm; }
+  .code--main { width: 74mm; padding: 4mm 4mm 3.5mm; } .code .name { font-size: 14pt; margin-top: 3mm; } .code--main .name { font-size: 17pt; } .code .addr { font-size: 9pt; } .code .owner { font-size: 11.5pt; margin-top: 1.5mm; } .code--main .addr { font-size: 11pt; }
+  .code .name .ico { width: 9mm; height: 9mm; } .code .name .ico svg { width: 5.6mm; height: 5.6mm; }
+  .maker { position: absolute; left: 0; right: 0; bottom: 8mm; margin: 0; font-size: 10.5pt; line-height: 1.3; } .maker a { text-decoration: none; }
+  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 5mm; background: repeating-linear-gradient(90deg, var(--basalt) 0 10mm, var(--stone) 10mm 20mm); }
+}
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.acts .print { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; min-height: 48px; box-sizing: border-box; }
+.get svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.acts .line { background: transparent; color: var(--stone); box-shadow: inset 0 0 0 2px var(--stone); }
+@media (max-width: 620px) { .acts .print { width: 100%; } }
+@media print { .acts { display: none; } }
+.back:focus-visible { outline: 3px solid var(--stone); outline-offset: 3px; }
+.back { display: flex; width: fit-content; align-items: center; gap: 7px; min-height: 44px; margin: -6px 0 0; color: var(--stone); text-decoration: none; font-size: 15px; font-weight: 500; position: relative; z-index: 1; }
+.back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media print { .back { display: none; } }

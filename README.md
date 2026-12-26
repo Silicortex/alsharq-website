@@ -1,7 +1,7 @@
 # الشرق | Al Sharq — website
 
-One-page link site for Al Sharq Store, Souq Al-Muradiyya, Old Damascus: WhatsApp, Instagram, Facebook and directions.
-Plain HTML and CSS, no build step.
+Link site for Al Sharq Store, Souq Al-Muradiyya, Old Damascus: WhatsApp, Instagram, Facebook, directions, a few products, QR codes and the business card.
+Plain HTML, CSS and a little JavaScript, no build step.
 
 - **Live site:** https://alsharq-damascus.vercel.app
 - **Repo:** https://github.com/Silicortex/alsharq-website
@@ -18,6 +18,9 @@ Hosted on Vercel (project `alsharq-damascus`, framework "Other", no build comman
 | Instagram | `https://www.instagram.com/alsharq.damascus/` | Also appears in the JSON-LD `sameAs`. |
 | Facebook | `https://www.facebook.com/alsharq.damascus` | Also appears in the JSON-LD `sameAs`. |
 | Google Maps | `…/maps/search/?api=1&query=33.511363%2C36.305078` | Shop door, Plus Code `G864+G2W`. Also in JSON-LD `geo` and `hasMap`. |
+| Products | `<section class="products">` and `assets/products/` | 600 x 600 WebP; `data-g` is `w`, `m` or `k`. |
+| QR page | `qr.html`, `qr.css`, `assets/qr/` | Live at `/qr`; also prints as one A4 sheet. |
+| Business card download | `assets/al-sharq-card.jpg` | From `brand/print/v2/…-mix-preview.png`. |
 | About text | `<section class="about">` | Two lines (Arabic, English): what the shop sells. |
 | Call numbers | `<p class="calls">` in `<section class="info">` and the `telephone` list in the JSON-LD | Mobile 0933 917 095, landline 011 226 3552. Keep `tel:` links in international form. |
 | Opening hours | last two `<p>` lines of `<section class="info">` | Also `openingHoursSpecification` in the JSON-LD. |
@@ -41,6 +44,8 @@ Everywhere the shop's details live. When the phone, hours or address change, upd
 ## Files
 - `index.html` — the page (Arabic first, English second), meta tags and structured data
 - `styles.css` — brand colours, layout, animation
+- `carousel.js` — the product carousel
+- `qr.html`, `qr.css` — the QR page
 - `assets/` — logo, icons, social preview image
 - `fonts/` — Reem Kufi and Readex Pro (SIL Open Font License, licences included)
 - `vercel.json` — clean URLs and cache headers
