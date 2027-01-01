@@ -45,6 +45,7 @@ Everywhere the shop's details live. When the phone, hours or address change, upd
 - `index.html` — the page (Arabic first, English second), meta tags and structured data
 - `styles.css` — brand colours, layout, animation
 - `carousel.js` — the product carousel
+- `video.js`, `assets/video/` — the video of the way to the shop
 - `qr.html`, `qr.css` — the QR page
 - `assets/` — logo, icons, social preview image
 - `fonts/` — Reem Kufi and Readex Pro (SIL Open Font License, licences included)

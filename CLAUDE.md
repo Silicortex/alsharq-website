@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Arabic-first (RTL) link site with one main page and a QR page for Al Sharq, a shop in Souq Al-Muradiyya, Old Damascus. Plain HTML + CSS, little JS (`carousel.js`, and the Vercel Web Analytics snippet on both pages), no build step, no tests, no linter. Live at https://alsharq-damascus.vercel.app.
+Arabic-first (RTL) link site with one main page and a QR page for Al Sharq, a shop in Souq Al-Muradiyya, Old Damascus. Plain HTML + CSS, little JS (`carousel.js`, `video.js`, and the Vercel Web Analytics snippet on both pages), no build step, no tests, no linter. Live at https://alsharq-damascus.vercel.app.
 
 ## Commands
 
@@ -22,13 +22,13 @@ Live since 2026-12-26 at the owner's word ("Yes, put it online"). A push goes li
 - **Another photo:** add `assets/products/NN.webp` (600 x 600) and one `<li>` like the others. The chosen list and the script that makes the files: `website-ideas/whole-website/photos-chosen.json`, `make_photos.py` in the video studio project.
 - **QR page** `/qr` (`qr.html`, `qr.css`, `assets/qr/`): five codes (website, Instagram, Facebook, WhatsApp عمر قطرميز, WhatsApp يوسف قطرميز), download (A4 PDF) and print. Never make a top-level folder `qr/`: it would clash with the page's address. «يوسف قطرميز وأولاده» stands in Readex Pro, never Reem Kufi (its last «ه» reads like «ل»). The corner squares of the codes stay straight: rounded ones could not be read. **Working comes before design** (his words): if a designed code fails on a real phone, use the simple black ones (`website-ideas/qr/plain/`, sheet `2026-12-26-qr-sheet-A4-simple.pdf`). His phone test is still open. The codes hold the plain addresses, so a printed code dies if its address changes: keep `alsharq-damascus.vercel.app` working and do not rename the Instagram or Facebook account without a new sheet.
 - **Business card** (his wish 2026-12-26): «بطاقة المحل · Download card» at the end of the page gives `assets/al-sharq-card.jpg`, made from `brand/print/v2/alsharq-business-card-v2-mix-preview.png`. No QR code for the card (decided). When the card changes, make this picture again.
-- **Video button: off until Friday 2027-01-01** (his word), when the shop's reel is online. It is kept out of this public repo so nobody sees the reel early. On his word: `python3 -I enable_video.py <this folder> <Instagram link of the reel>` in the video studio project, folder `projects/2026-12-23-al-sharq/website-ideas/whole-website/`. It adds the button «شاهد الطريق إلى المحل» under the map button, `video.js`, styles and `assets/video/` (5.3 MB, loaded only on the tap). Tested on a copy on 2026-12-26.
+- **Video button** «شاهد الطريق إلى المحل» (on since 2027-01-01, when the reel came out): under the map button. A tap opens the video on the page (`video.js`, `assets/video/way.mp4`, 5.3 MB, loaded only on the tap, so the page stays light); below it is the way to the reel on Instagram (https://www.instagram.com/reel/DhpG9T6wgxz/). Without JavaScript the button opens Instagram. For a new video: replace `assets/video/way.mp4` and `cover.jpg` and the link in `index.html`.
 - **No syncing with Instagram** (the owner's decision 2026-12-26): the chosen photos stay fixed, no login, no token. His reason: in Syria people open a website only for a short time and often on slow internet, so the page must stay light. Do not propose it again; change photos by hand when he asks.
 - The word **الأقمشة / fabrics stays** (sold on demand). **Maker line** «تصميم وتطوير Silicortex · Mohamad Katramez» stays in the footer of every page and on the printed sheet (his wish: always).
 
 ## Architecture
 
-- `index.html` is the main page: `<head>` meta, JSON-LD, the four buttons, products, address, the ways to the QR page and the card. `qr.html` with `qr.css` is the QR page and the printed A4 sheet. `styles.css` holds all styling and animation. `vercel.json` sets clean URLs and cache headers for `/assets/` and `/fonts/`.
+- `index.html` is the main page: `<head>` meta, JSON-LD, the five buttons, products, address, the ways to the QR page and the card. `qr.html` with `qr.css` is the QR page and the printed A4 sheet. `styles.css` holds all styling and animation. `vercel.json` sets clean URLs and cache headers for `/assets/` and `/fonts/`.
 - Fonts are self-hosted in `fonts/` (Reem Kufi for display, Readex Pro for text) and preloaded in `<head>`. Brand colours live as CSS variables in `:root` (teal `#1F6A70`, basalt, stone, apricot).
 - `brand/` (logos, QR, print files, fonts, `tools/make_card.py`) lives in GitHub but is **excluded from the deployed site by `.vercelignore`**. `/brand/...` must return 404 live. Don't link to it from the page.
 - `.vercel/` and `.env*` are git-ignored; they exist locally from `vercel link`.
@@ -64,4 +64,4 @@ Shop details also live outside this repo; when the phone, hours or address chang
 - The four button icons are the services' own logos (Simple Icons paths, CC0) on colour tiles: WhatsApp `#25D366`, Instagram gradient, Facebook `#1877F2`, Google Maps `#EA4335`. WhatsApp's card is marked by an apricot ring and edge, not an apricot background.
 - Small text must stay full-strength stone on teal (no `opacity` on `.tagline-en` or `.footer p`).
 - The repo is **public** because Vercel's Hobby plan cannot connect a private organization repo. Per-deployment `*.vercel.app` URLs sit behind Vercel login (302). Only the production alias is public, which is intended.
-- Verify a deploy with `curl -s -o /dev/null -w '%{http_code}'` against `/`, `/styles.css`, `/qr`, `/qr.css`, `/carousel.js`, `/assets/products/01.webp`, `/assets/qr/al-sharq-qr.pdf`, `/assets/al-sharq-card.jpg`, both `/fonts/*.woff2` and the four other `/assets/*` files (all 200).
+- Verify a deploy with `curl -s -o /dev/null -w '%{http_code}'` against `/`, `/styles.css`, `/qr`, `/qr.css`, `/carousel.js`, `/video.js`, `/assets/video/way.mp4`, `/assets/products/01.webp`, `/assets/qr/al-sharq-qr.pdf`, `/assets/al-sharq-card.jpg`, both `/fonts/*.woff2` and the four other `/assets/*` files (all 200).

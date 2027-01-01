@@ -140,6 +140,16 @@ body::after {
 .info .calls a:focus-visible { outline: 2px solid var(--stone); outline-offset: 2px; border-radius: 2px; }
 .info .plus { margin-top: 8px; font-weight: 500; letter-spacing: .06em; color: var(--stone); }
 
+/* ---------- video: the way to the shop (video.js) ---------- */
+.ico--video { background: var(--qamar); }
+.link:nth-child(5) { animation-delay: 740ms; }
+@media (min-width: 900px) { .link--video { grid-column: 1 / -1; } }
+.vid { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 18px; border: 0; box-sizing: border-box; background: rgba(18, 40, 43, .95); }
+.vid[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.vid .x { position: absolute; top: 14px; left: 16px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--stone); color: var(--basalt); font: 26px/1 sans-serif; cursor: pointer; }
+.vid video { height: min(74vh, 640px); max-width: 100%; aspect-ratio: 9/16; border-radius: 10px; background: #000; }
+.vid .i { display: flex; align-items: center; gap: 12px; padding: 9px 18px; background: var(--stone); color: var(--basalt); border-radius: var(--radius); font-weight: 600; text-decoration: none; }
+
 /* ---------- products: one photo in front, its neighbours smaller and shaded (carousel.js) ---------- */
 .products { margin-top: 22px; }
 .products h2 { margin: 0 0 12px; font-family: "Reem Kufi", sans-serif; font-weight: 600; font-size: 23px; line-height: 1.3; }
